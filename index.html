@@ -69,7 +69,7 @@
 <body class="min-h-screen flex flex-col justify-between selection:bg-m3-primary selection:text-white">
 
     <!-- Основная шапка (Только Логотип, Название и Выбор темы) -->
-    <header class="sticky top-0 z-40 bg-m3-surface/90 backdrop-blur-md border-b border-m3-outline/10 transition-colors">
+    <header class="sticky top-0 z-40 bg-m3-surface border-b border-m3-outline/10 transition-colors">
         <div class="max-w-6xl mx-auto px-4 py-3 sm:py-4 flex items-center justify-between gap-4">
             
                     <!-- Логотип и Название -->
@@ -95,8 +95,8 @@
         </div>
     </header>
 
-    <!-- Блок навигации под шапкой (со скрытием при скролле) -->
-    <nav id="section-nav" class="bg-m3-surfaceVariant/30 border-b border-m3-outline/10 py-2 px-4 sticky top-[65px] sm:top-[73px] z-30 backdrop-blur-md transition-transform duration-300 ease-in-out">
+    <!-- Блок навигации под шапкой -->
+    <nav id="section-nav" class="liquid-glass-backdrop border-b border-m3-outline/10 py-2 px-4 sticky top-[65px] sm:top-[73px] z-30">
         <div class="max-w-6xl mx-auto flex items-center justify-center gap-2">
             <div class="inline-flex items-center gap-1 bg-m3-surfaceVariant/60 p-1 rounded-full text-xs sm:text-sm font-semibold border border-m3-outline/10">
                 <button onclick="showSection('home')" id="nav-home" class="px-4 py-1.5 rounded-full transition-all bg-m3-primary text-m3-onPrimary shadow-sm">
@@ -284,25 +284,8 @@
             setTheme(currentTheme);
         });
 
-        // 3. Auto-Hide Navigation Bar on Scroll Down
-        let lastScrollY = window.scrollY;
-        const sectionNav = document.getElementById('section-nav');
 
-        window.addEventListener('scroll', () => {
-            const currentScrollY = window.scrollY;
-
-            // Если прокрутили вниз больше чем на 50px — скрываем
-            if (currentScrollY > lastScrollY && currentScrollY > 50) {
-                sectionNav.classList.add('-translate-y-full');
-            } else {
-                // При скролле вверх — возвращаем
-                sectionNav.classList.remove('-translate-y-full');
-            }
-
-            lastScrollY = currentScrollY;
-        });
-
-        // 4. Copy Helpline Number
+        // 3. Copy Helpline Number
         function copyNumber(text) {
             if (navigator.clipboard) {
                 navigator.clipboard.writeText(text);
