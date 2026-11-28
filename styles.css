@@ -59,31 +59,95 @@ body {
 }
 
 /* --- 2.2. ТЕМА 2: ТЁМНАЯ (Theme Dark) --- */
-/* Обновлённая палитра: мягкий сине-графитовый фон вместо чисто чёрного,
-   приглушённый лавандовый акцент и повышенный контраст текста для читаемости */
+/* Мягкая тёпло-сумеречная палитра без глубокого чёрного и резкого свечения:
+   плавная иерархия поверхностей, спокойный лавандовый акцент и читаемый контраст AAA */
 .theme-dark {
     color-scheme: dark;
 
-    --md-primary: #C5B3FF;
-    --md-on-primary: #1F1235;
-    --md-primary-container: #3E2F6E;
-    --md-on-primary-container: #E6DDFF;
+    --md-primary: #C9BCFA;
+    --md-on-primary: #241942;
+    --md-primary-container: #3D3460;
+    --md-on-primary-container: #EDE6FF;
 
-    --md-surface: #171A21;
-    --md-on-surface: #E9EAF2;
-    --md-surface-variant: #2B2F3A;
-    --md-on-surface-variant: #C3C7D6;
+    --md-surface: #232530;
+    --md-on-surface: #EAE7F2;
+    --md-surface-variant: #363A4B;
+    --md-on-surface-variant: #CECBE0;
 
-    --md-outline: #8B90A3;
-    --md-bg: #12141A;
-    --md-card-bg: #1E222C;
+    --md-outline: #8D909E;
+    --md-bg: #1C1D26;
+    --md-card-bg: #292C39;
 }
 
-/* Мягкие тени для карточек в тёмной теме (читаемее на глубоком фоне) */
+/* Мягкие сероватые линии разделения блоков и контуры карточек в тёмной теме
+   (перекрывают светлый дефолт Tailwind #e5e7eb для альфа-классов m3-outline) */
+.theme-dark *,
+.theme-dark ::before,
+.theme-dark ::after,
+.theme-dark .border-m3-outline\/10 {
+    border-color: rgba(148, 152, 168, 0.22);
+}
+
+.theme-dark .border-m3-outline\/15 {
+    border-color: rgba(148, 152, 168, 0.27);
+}
+
+.theme-dark .border-m3-outline\/20 {
+    border-color: rgba(148, 152, 168, 0.33);
+}
+
+.theme-dark .border-m3-outline\/40 {
+    border-color: rgba(148, 152, 168, 0.45);
+}
+
+/* Полупрозрачные подложки контейнеров в тёмной теме для альфа-классов M3 */
+.theme-dark .bg-m3-surfaceVariant\/30 {
+    background-color: color-mix(in srgb, var(--md-surface-variant) 30%, transparent);
+}
+
+.theme-dark .bg-m3-surfaceVariant\/40 {
+    background-color: color-mix(in srgb, var(--md-surface-variant) 40%, transparent);
+}
+
+.theme-dark .bg-m3-surfaceVariant\/50 {
+    background-color: color-mix(in srgb, var(--md-surface-variant) 50%, transparent);
+}
+
+.theme-dark .bg-m3-surfaceVariant\/60,
+.theme-dark .hover\:bg-m3-surfaceVariant\/60:hover {
+    background-color: color-mix(in srgb, var(--md-surface-variant) 60%, transparent);
+}
+
+.theme-dark .bg-m3-primaryContainer\/60 {
+    background-color: color-mix(in srgb, var(--md-primary-container) 60%, transparent);
+}
+
+/* Оптическая настройка текста в тёмной теме против эффекта ореола (halation) */
+.theme-dark p,
+.theme-dark li {
+    letter-spacing: 0.01em;
+}
+
+/* Мягкие рассеянные тени в тёмной теме (включая кастомные M3-тени) */
 .theme-dark .shadow-sm,
 .theme-dark .shadow-md,
-.theme-dark .shadow-lg {
-    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.4), 0 4px 14px rgba(0, 0, 0, 0.35);
+.theme-dark .shadow-lg,
+.theme-dark .shadow-m3-sm {
+    box-shadow: 0 2px 10px rgba(10, 11, 18, 0.26), 0 1px 3px rgba(10, 11, 18, 0.18);
+}
+
+.theme-dark .shadow-m3-md {
+    box-shadow: 0 10px 26px rgba(10, 11, 18, 0.34), 0 4px 12px rgba(10, 11, 18, 0.22);
+}
+
+/* Смягчение яркости обложек карточек в тёмной теме для комфорта глаз */
+.theme-dark .instruction-card img {
+    filter: brightness(0.93) saturate(0.96);
+    transition: transform 0.5s ease, filter 0.3s ease;
+}
+
+.theme-dark .instruction-card:hover img {
+    filter: brightness(0.98) saturate(1);
 }
 
 /* --- 2.3. ТЕМА 3: КОРАЛЛ (Theme Coral) --- */
@@ -172,6 +236,25 @@ body {
     z-index: 1;
 }
 
+/* В тёмной теме убираем светлый ореол от тени и делаем матовое стекло бархатистее */
+.theme-dark .liquid-glass-backdrop {
+    background-color: color-mix(in srgb, var(--md-surface) 70%, transparent);
+    -webkit-backdrop-filter: blur(18px) saturate(135%);
+    backdrop-filter: blur(18px) saturate(135%);
+    box-shadow: 0 10px 26px rgba(10, 11, 18, 0.28);
+}
+
+.theme-dark .liquid-glass-backdrop::before {
+    background:
+        linear-gradient(
+            115deg,
+            transparent 0%,
+            transparent 34%,
+            color-mix(in srgb, var(--md-primary) 7%, transparent) 68%,
+            transparent 100%
+        );
+}
+
 
 /* ==========================================================================
    5. ВЬЮ-ТРАНЗИШНЫ И АНИМАЦИИ (View Transitions & Keyframes)
@@ -213,10 +296,32 @@ body {
     backdrop-filter: blur(8px);
 }
 
+/* Неяркое комфортное уведомление в тёмной теме вместо слепящей светлой плашки */
+.theme-dark #toast {
+    background-color: var(--md-primary-container);
+    color: var(--md-on-primary-container);
+    border: 1px solid color-mix(in srgb, var(--md-primary) 28%, transparent);
+    box-shadow: 0 12px 28px rgba(8, 9, 15, 0.42);
+}
+
 
 /* ==========================================================================
    7. ВЫДЕЛЕНИЕ И ВСПОМОГАТЕЛЬНЫЕ КЛАССЫ (Utilities & Scrollbars)
    ========================================================================== */
+
+/* Мягкие серые обводки кружков выбора темы исходной толщины в тёмном режиме */
+.theme-dark #btn-theme-lavender,
+.theme-dark #btn-theme-dark,
+.theme-dark #btn-theme-coral {
+    border-color: #747786;
+}
+
+/* Чёткий и мягкий фокус при навигации с клавиатуры */
+a:focus-visible,
+button:focus-visible {
+    outline: 2px solid var(--md-primary);
+    outline-offset: 3px;
+}
 
 /* Стилизация выделения текста на странице[cite: 1] */
 ::selection {
@@ -235,7 +340,7 @@ body {
 }
 
 ::-webkit-scrollbar-thumb {
-    background: var(--md-outline);
+    background: color-mix(in srgb, var(--md-outline) 60%, var(--md-surface-variant));
     border-radius: 9999px;
     border: 2px solid var(--md-surface);
 }

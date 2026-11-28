@@ -66,7 +66,7 @@
     <!-- Подключение общего внешнего файла стилей -->
     <link rel="stylesheet" href="/styles.css">
 </head>
-<body class="min-h-screen flex flex-col justify-between selection:bg-m3-primary selection:text-white">
+    <body class="min-h-screen flex flex-col justify-between selection:bg-m3-primary selection:text-m3-onPrimary">
 
     <!-- Основная шапка (Только Логотип, Название и Выбор темы) -->
     <header class="sticky top-0 z-40 bg-m3-surface border-b border-m3-outline/10 transition-colors">
@@ -87,10 +87,10 @@
 
 
             <!-- Выбор темы -->
-            <div class="flex items-center gap-1.5 bg-m3-surfaceVariant/50 p-1.5 rounded-full border border-m3-outline/20">
-                <button onclick="setTheme('lavender')" id="btn-theme-lavender" class="w-6 h-6 rounded-full bg-[#6750A4] border-2 border-white/80 hover:scale-110 transition-transform shadow-sm" title="Тема: Лаванда"></button>
-                <button onclick="setTheme('dark')" id="btn-theme-dark" class="w-6 h-6 rounded-full bg-[#1C1B1F] border-2 border-white/80 hover:scale-110 transition-transform shadow-sm" title="Тема: Тёмная"></button>
-                <button onclick="setTheme('coral')" id="btn-theme-coral" class="w-6 h-6 rounded-full bg-[#984061] border-2 border-white/80 hover:scale-110 transition-transform shadow-sm" title="Тема: Коралл"></button>
+            <div class="flex items-center gap-1.5 bg-m3-surfaceVariant/50 p-1.5 rounded-full border border-m3-outline/20" role="group" aria-label="Выбор цветовой темы">
+                <button type="button" onclick="setTheme('lavender')" id="btn-theme-lavender" class="w-6 h-6 rounded-full bg-[#6750A4] border-2 border-white/80 hover:scale-110 transition-all shadow-sm" title="Тема: Лаванда" aria-label="Тема: Лаванда"></button>
+                <button type="button" onclick="setTheme('dark')" id="btn-theme-dark" class="w-6 h-6 rounded-full bg-[#232530] border-2 border-white/80 hover:scale-110 transition-all shadow-sm" title="Тема: Тёмная" aria-label="Тема: Тёмная"></button>
+                <button type="button" onclick="setTheme('coral')" id="btn-theme-coral" class="w-6 h-6 rounded-full bg-[#984061] border-2 border-white/80 hover:scale-110 transition-all shadow-sm" title="Тема: Коралл" aria-label="Тема: Коралл"></button>
             </div>
         </div>
     </header>
@@ -255,6 +255,11 @@
             document.documentElement.className = 'theme-' + themeName;
             localStorage.setItem('user_theme', themeName);
 
+            validThemes.forEach(name => {
+                const btn = document.getElementById('btn-theme-' + name);
+                if (btn) btn.setAttribute('aria-pressed', String(name === themeName));
+            });
+
             try {
                 const url = new URL(window.location.href);
                 url.searchParams.set('theme', themeName);
@@ -280,10 +285,10 @@
         }
 
         document.addEventListener('DOMContentLoaded', () => {
-            const currentTheme = localStorage.getItem('user_theme') || 'lavender';
+            const urlParams = new URLSearchParams(window.location.search);
+            const currentTheme = urlParams.get('theme') || localStorage.getItem('user_theme') || 'lavender';
             setTheme(currentTheme);
         });
-
 
         // 3. Copy Helpline Number
         function copyNumber(text) {
